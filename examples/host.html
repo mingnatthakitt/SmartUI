@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartUI example host</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; --page: #0b0b0c; --text: #f4f4f5; }
+  :root[data-appearance="light"] { color-scheme: light; --page: #ffffff; --text: #18181b; }
+  body { max-width: 760px; margin: 0 auto; padding: 16px; background: var(--page); color: var(--text); font: 14px system-ui, sans-serif; }
+  main { display: grid; gap: 16px; margin: 16px 0 72px; }
+  iframe { display: block; width: 100%; height: 120px; border: 0; }
+  form { position: fixed; inset: auto 0 0; display: flex; justify-content: center; padding: 12px; background: var(--page); }
+  input { width: min(728px, 100%); padding: 10px 12px; font: inherit; }
+</style>
+<button id="toggle" type="button">Switch theme</button>
+<main id="figures"></main>
+<form onsubmit="return false"><input id="draft" aria-label="Message" placeholder="A figure's reply lands here, ready for you to send"></form>
+<script type="module">
+  import {
+    buildFigureDocument,
+    defaultTheme,
+    readContentHeight,
+    readFigureReply,
+    readLinkRequest,
+    themeMessage,
+  } from "/src/index.ts";
+
+  const source = await (await fetch("/examples/samples.html")).text();
+  let appearance = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  document.documentElement.dataset.appearance = appearance;
+
+  const frames = source.split("<!--split-->").map((fragment) => {
+    const frame = document.createElement("iframe");
+    // Never add allow-same-origin: a figure is model output and must stay isolated from your page.
+    frame.setAttribute("sandbox", "allow-scripts");
+    frame.title = "Figure";
+    frame.srcdoc = buildFigureDocument(fragment, defaultTheme(appearance));
+    document.querySelector("#figures").append(frame);
+    return frame;
+  });
+
+  addEventListener("message", (event) => {
+    const frame = frames.find((candidate) => candidate.contentWindow === event.source);
+    if (!frame) return;
+    const height = readContentHeight(event.data);
+    if (height) frame.style.height = `${height}px`;
+    const reply = readFigureReply(event.data);
+    if (reply) {
+      // Fill the draft and stop there. Sending is the person's decision.
+      const draft = document.querySelector("#draft");
+      draft.value = reply;
+      draft.focus();
+    }
+    const url = readLinkRequest(event.data);
+    if (url && confirm(`Open ${url}?`)) open(url, "_blank", "noopener");
+  });
+
+  document.querySelector("#toggle").addEventListener("click", () => {
+    appearance = appearance === "dark" ? "light" : "dark";
+    document.documentElement.dataset.appearance = appearance;
+    for (const frame of frames) {
+      frame.contentWindow.postMessage(themeMessage(defaultTheme(appearance)), "*");
+    }
+  });
+</script>

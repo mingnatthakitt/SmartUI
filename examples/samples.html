@@ -1,0 +1,96 @@
+<div class="card">
+  <div class="title">Core mechanism</div>
+  <div class="heading">Three kinds of pass</div>
+  <div class="legend"><span class="blue">heavy parallel</span><span class="orange">cheap sequential</span><span class="green">accepted</span><span class="red">rejected</span></div>
+  <svg viewBox="0 0 680 250">
+    <rect class="box blue" x="20" y="10" width="640" height="64" rx="12"/><text x="340" y="42">Shared parallel pass</text>
+    <path class="wire blue" d="M110 74V120M340 74V120M570 74V120"/>
+    <rect class="box orange" x="40" y="120" width="140" height="56" rx="12"/><text x="110" y="148">Step 1</text>
+    <rect class="box orange" x="270" y="120" width="140" height="56" rx="12"/><text x="340" y="148">Step 2</text>
+    <rect class="box" x="500" y="120" width="140" height="56" rx="12"/><text x="570" y="148">Plain</text>
+    <path class="wire orange" d="M110 176V196M340 176V196"/><path class="wire" d="M570 176V196"/>
+    <rect class="box green" x="70" y="196" width="80" height="44" rx="10"/><text x="110" y="218">T1</text>
+    <rect class="box red" x="300" y="196" width="80" height="44" rx="10"/><text x="340" y="218">T2</text>
+    <rect class="box outline" x="530" y="196" width="80" height="44" rx="10"/><text x="570" y="218">T3</text>
+    <path class="link orange" d="M150 218H225V148H270"/><path class="link" d="M380 218H455V148H500"/>
+  </svg>
+  <div class="caption">Each output feeds the next step.</div>
+  <hr class="divider">
+  <div class="heading">Layout pieces</div>
+  <div class="flow"><div class="node blue">Draft<small>parallel</small></div><span class="arrow"></span><div class="node">Verify<small>in order</small></div><span class="arrow"></span><div class="node outline">Emit<small>stream</small></div></div>
+  <div class="row"><div class="chip green">The</div><div class="chip green">big</div><div class="chip red">dog</div><div class="chip skip">on</div><div class="chip">mat</div></div>
+  <div class="bar"><span>Eagle3</span><i style="--value:42%"></i><b>42%</b></div>
+  <div class="bar blue"><span>DFlash</span><i style="--value:68%"></i><b>68%</b></div>
+  <div class="bar green"><span>DSpark</span><i style="--value:91%"></i><b>91%</b></div>
+</div>
+<!--split-->
+<div class="card">
+  <div class="title">Trends</div>
+  <div class="heading">Latency by batch size (ms)</div>
+  <svg class="chart" viewBox="0 0 680 260">
+    <path class="grid" d="M90 40H650M90 110H650M90 180H650"/><path class="axis" d="M90 220H650"/>
+    <text class="sub end" x="78" y="40">90</text><text class="sub end" x="78" y="110">60</text><text class="sub end" x="78" y="180">30</text>
+    <path class="area blue" d="M110 190L240 160L370 150L500 100L630 60V220H110Z"/>
+    <path class="series blue" d="M110 190L240 160L370 150L500 100L630 60"/>
+    <path class="series orange" d="M110 200L240 190L370 130L500 140L630 120"/>
+    <circle class="dot blue" cx="630" cy="60" r="5"/><circle class="dot orange" cx="630" cy="120" r="5"/>
+    <text class="sub" x="110" y="244">1</text><text class="sub" x="370" y="244">8</text><text class="sub" x="630" y="244">32</text>
+  </svg>
+  <div class="legend"><span class="blue">before</span><span class="orange">after</span></div>
+  <table><tr><th>Batch</th><th>Before</th><th>After</th></tr><tr><td>1</td><td>24</td><td>19</td></tr><tr><td>32</td><td>88</td><td>57</td></tr></table>
+  <div class="controls"><button aria-pressed="true">p50</button><button aria-pressed="false">p99</button></div>
+  <input type="range" value="40">
+</div>
+<!--split-->
+<div class="card">
+  <div class="heading">Which should we build first?</div>
+  <div class="choices"><label><input type="radio" name="next" value="A" checked><span><b>Streaming parser</b><small>Draws while the reply arrives</small></span></label><label><input type="radio" name="next" value="B"><span><b>Offline cache</b><small>Opens without a network</small></span></label></div>
+  <button data-reply>Start</button>
+  <hr class="divider">
+  <div class="heading">Check yourself</div>
+  <div class="choices quiz"><label><input type="radio" name="q" checked><span>Tokens are sampled in order</span></label><label><input type="radio" name="q" data-correct><span>Tokens are sampled together</span></label></div>
+  <p class="why">One parallel pass produces every position.</p>
+  <div class="controls"><button data-reply="Show me the code">Show the code</button></div>
+</div>
+<!--split-->
+<div class="card">
+  <div class="title">Day 1</div>
+  <div class="row"><div class="chip"><b>3</b><small>days</small></div><div class="chip blue"><b>12°C</b><small>mild</small></div><div class="chip"><b>HK$</b><small>2,400</small></div></div>
+  <div class="timeline"><div><div class="caption">09:00 · 1 h</div><div class="heading">Fushimi Inari</div><div>Walk the lower gates before the crowds.</div><div class="tags"><span>free</span><span>est.</span></div></div><div class="orange"><div class="caption">11:30 · 2 h</div><div class="heading">Nishiki Market</div><div>Lunch from the stalls.</div><div class="tags"><span>¥2,000</span></div></div></div>
+  <div class="steps"><div><div class="heading">Flashcard</div><div>What does the anchor token do?</div><details><summary>Show answer</summary>It seeds the block.</details></div><div><div class="heading">Second card</div><div>Next question.</div></div></div>
+</div>
+<!--split-->
+<div class="card">
+  <div class="heading">Drivetrain</div>
+  <svg class="drawing" viewBox="0 0 680 220">
+    <g class="part on" data-part="ring"><circle cx="240" cy="110" r="60"/><circle cx="240" cy="110" r="14"/></g>
+    <g class="part" data-part="cog"><circle cx="470" cy="110" r="30"/></g>
+    <g class="part" data-part="chain"><path d="M240 50L470 80M240 170L470 140"/></g>
+    <text class="sub on" data-part="ring" x="90" y="40">Chainring</text><path class="leader on" data-part="ring" d="M130 52L195 70"/>
+    <text class="sub" data-part="cog" x="590" y="40">Cassette</text><path class="leader" data-part="cog" d="M560 52L492 90"/>
+    <text class="sub" data-part="chain" x="370" y="200">Chain</text><path class="leader" data-part="chain" d="M370 188V158"/>
+  </svg>
+  <div class="detail on" data-part="ring"><b>Chainring</b> pulls the chain as you pedal.</div>
+  <div class="detail" data-part="cog"><b>Cassette</b> sets the gear.</div>
+  <div class="detail" data-part="chain"><b>Chain</b> carries the force.</div>
+</div>
+<!--split-->
+<div class="card">
+  <div class="title">Store performance · last 30 days (illustrative)</div>
+  <div class="stats">
+    <div class="stat"><small>Revenue</small><b>$48.2K</b><span class="green">+12% vs prior 30 days</span><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><path class="series" d="M0 24L20 20L40 22L60 14L80 16L100 8L120 4"/></svg></div>
+    <div class="stat"><small>Orders</small><b>1,284</b><span class="green">+5% vs prior 30 days</span><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><path class="series" d="M0 20L20 22L40 16L60 18L80 12L100 13L120 9"/></svg></div>
+    <div class="stat"><small>Refund rate</small><b>3.1%</b><span class="red">+0.8 pt vs prior 30 days</span></div>
+    <div class="stat"><small>Average order</small><b>$37.54</b><span>no change</span></div>
+  </div>
+  <div class="panels">
+    <div class="panel"><div class="heading">Revenue by week ($K)</div>
+      <svg class="chart" viewBox="0 0 680 240"><path class="grid" d="M90 30H650M90 110H650"/><path class="axis" d="M90 190H650"/><text class="sub end" x="78" y="30">16</text><text class="sub end" x="78" y="110">8</text><text class="sub end" x="78" y="190">0</text><path class="area blue" d="M120 90L290 80L460 70L620 40V190H120Z"/><path class="series blue" d="M120 90L290 80L460 70L620 40"/><circle class="dot blue" cx="620" cy="40" r="5"/><text class="sub" x="120" y="216">W1</text><text class="sub" x="290" y="216">W2</text><text class="sub" x="460" y="216">W3</text><text class="sub" x="620" y="216">W4</text></svg>
+    </div>
+    <div class="panel"><div class="heading">Top channels</div><div class="bar"><span>Search</span><i style="--value:100%"></i><b>$21K</b></div><div class="bar"><span>Email</span><i style="--value:62%"></i><b>$13K</b></div><div class="bar"><span>Social</span><i style="--value:33%"></i><b>$7K</b></div></div>
+    <div class="panel"><div class="heading">Fulfilment</div><div class="bar green"><span>On time</span><i style="--value:94%"></i><b>94%</b></div><div class="bar orange"><span>Late</span><i style="--value:5%"></i><b>5%</b></div><div class="bar red"><span>Lost</span><i style="--value:1%"></i><b>1%</b></div></div>
+    <div class="panel"><div class="heading">Best sellers</div><table><tr><th>Item</th><th>Units</th><th>Revenue</th></tr><tr><td>Canvas tote</td><td>412</td><td>$9.9K</td></tr><tr><td>Water bottle</td><td>303</td><td>$7.3K</td></tr></table></div>
+  </div>
+</div>
+<!--split-->
+<div class="card"><div class="title">Three tiles</div><div class="stats"><div class="stat"><small>Open issues</small><b>42</b><span class="green">−6 this week</span></div><div class="stat"><small>Median review time</small><b>5.2 h</b><span class="red">+1.1 h</span></div><div class="stat"><small>Deploys</small><b>18</b></div></div></div>
