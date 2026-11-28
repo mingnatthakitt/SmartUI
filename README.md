@@ -1,8 +1,8 @@
 # SmartUI
 
-Answers you can look at. A model draws diagrams, charts, dashboards, trip plans and tappable drawings inside its reply, and your app renders them in a sandboxed frame.
+Answers you can look at. A model draws diagrams, charts, dashboards, photo lists, trip plans and tappable drawings inside its reply, and your app renders them in a sandboxed frame.
 
-SmartUI is not tied to one model provider or UI framework. It has no dependencies and loads nothing from the network.
+SmartUI is not tied to one model provider or UI framework. It has no dependencies. The only thing a figure loads from the network is [photos from Wikimedia](#photos).
 
 > Early extraction: the core works, but there is no package on a registry, no build step and no framework wrapper yet. See [What is left to do](#what-is-left-to-do).
 
@@ -18,7 +18,13 @@ The screenshots that show a full chat app come from the app SmartUI was first bu
 
 | Charts | Trips and schedules | Labelled drawings |
 | --- | --- | --- |
-| ![Bar lists and a line chart](./docs/screenshots/charts.png) | ![A day-by-day trip timeline](./docs/screenshots/trip.png) | ![A labelled bicycle drawing with part details](./docs/screenshots/drawing.png) |
+| ![Bar lists and a line chart](./docs/screenshots/charts.png) | ![A day-by-day trip timeline with a photo of each place](./docs/screenshots/trip.png) | ![A labelled bicycle drawing with part details](./docs/screenshots/drawing.png) |
+
+### Photos
+
+A model cannot know image addresses, so it writes the name of an English Wikipedia article, as in `<img data-wiki="ETH Zurich">`. The figure asks Wikipedia for that article's lead photo, which suits programs, places, hotels and other things worth comparing side by side. Only photos from Wikimedia Commons are shown, so an item may have none. Tapping a photo asks your app to open its Commons page, which names the author and licence.
+
+![A list of universities, each with a photo, a few facts and a link](./docs/screenshots/photo-list.png)
 
 ### Interactive
 
@@ -34,10 +40,12 @@ Figures follow your theme, light or dark, and reflow at phone width:
 
 
 <p>
-  <img src="./docs/screenshots/trip-light.png" alt="The trip timeline in a light theme" width="420">
+  <img src="./docs/screenshots/trip-light.png" alt="The trip timeline with photos in a light theme" width="420">
   <img src="./docs/screenshots/dashboard-phone.png" alt="The dashboard at phone width" width="240">
   <img src="./docs/screenshots/choices-phone.png" alt="Option cards and a quiz in a light theme at phone width" width="240">
 </p>
+
+Photos in these screenshots come from Wikimedia Commons. Each link names the author and licence: [Kiyomizu-dera](https://commons.wikimedia.org/wiki/File:Kiyomizu.jpg), [Nishiki Market](https://commons.wikimedia.org/wiki/File:Nishiki_Ichiba_by_matsuyuki.jpg), [Gion](https://commons.wikimedia.org/wiki/File:150124_Gion_Kyoto_Japan01s3.jpg), [Pontocho](https://commons.wikimedia.org/wiki/File:Pontocho_by_Wolfiewolf_in_Nabeyacho,_Kyoto.jpg), [Fushimi Inari](https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg), [ETH Zurich](https://commons.wikimedia.org/wiki/File:ETH_Z%C3%BCrich_-_Hauptgeb%C3%A4ude_-_Unispital_2012-07-30_07-57-03_ShiftN.jpg), [King's College Chapel](https://commons.wikimedia.org/wiki/File:KingsCollegeChapel.jpg), [Yasuda Auditorium](https://commons.wikimedia.org/wiki/File:2024_Yasuda_Auditorium_-_Tokyo_University.jpg).
 
 ## How it works
 
@@ -47,8 +55,8 @@ There are no custom elements or web components. The model writes ordinary HTML u
 | --- | --- | --- |
 | Model guide | [`src/guide.ts`](./src/guide.ts) | Instructions that teach a model when to draw and which classes to use |
 | Stylesheet | [`src/figure.ts`](./src/figure.ts) | The look of those classes |
-| Four small scripts | [`src/figure.ts`](./src/figure.ts) | Highlight a tapped part, page through steps, request a reply, fit labels |
-| Page builder | [`src/figure.ts`](./src/figure.ts) | Wraps a fragment with a strict content security policy and arrow markers |
+| Five small scripts | [`src/figure.ts`](./src/figure.ts) | Highlight a tapped part, load photos, page through steps, request a reply, fit labels |
+| Page builder | [`src/figure.ts`](./src/figure.ts) | Wraps a fragment with a restrictive content security policy and arrow markers |
 | Frame bridge | [`src/frame.ts`](./src/frame.ts) | Applies your theme, reports height, asks your app to open links |
 
 The guide and the stylesheet share the class names. Change them together and ship them as one version.
@@ -137,11 +145,12 @@ The theme goes the other way as `ui/notifications/host-context-changed`.
 A figure is model output, and models can repeat text they read elsewhere. Treat it as untrusted.
 
 - Keep the frame sandboxed. **Never add `allow-same-origin`.**
-- The page's content security policy blocks network requests, so scripts, images and fonts cannot load from outside.
+- The page's content security policy allows two kinds of network request: Wikipedia page summaries (`https://en.wikipedia.org/api/rest_v1/page/summary/`) and images from `upload.wikimedia.org` and `thumb.wikimedia.org`. Scripts, fonts and everything else cannot load from outside. Widening the policy lets figure code send data to other hosts.
+- When a figure shows photos, Wikimedia receives the article titles and the viewer's IP address.
 - Never send a reply automatically. Put it in the message box and let the person send it. A script inside a figure can post a reply without a click.
 - Show the address before opening a link. A script inside a figure can request one too.
 - The policy does not stop a frame from navigating itself. Watch for unexpected navigation if that matters in your app.
-- If your own page has a content security policy, an `srcdoc` frame inherits it. It must allow inline scripts and styles, or figures will not work.
+- If your own page has a content security policy, an `srcdoc` frame inherits it. It must allow inline scripts and styles, or figures will not work. For photos it must also allow the summary address in `connect-src` and the two image hosts in `img-src`.
 
 ## WebViews
 

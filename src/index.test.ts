@@ -10,7 +10,22 @@ import {
 } from "./index.ts";
 
 describe("buildFigureDocument", () => {
-  it("blocks network loads ahead of the fragment", () => {
+  it("opens the network only for Wikipedia summaries and Wikimedia images", () => {
+    const page = buildFigureDocument("<p>hi</p>");
+    const policy = /http-equiv="Content-Security-Policy" content="([^"]*)"/.exec(page)?.[1] ?? "";
+    const remote = policy.split("; ").flatMap((directive) => {
+      const [name, ...sources] = directive.split(" ");
+      return sources.filter((s) => s.startsWith("https:")).map((s) => `${name} ${s}`);
+    });
+    assert.deepEqual(remote, [
+      "img-src https://thumb.wikimedia.org",
+      "img-src https://upload.wikimedia.org",
+      "connect-src https://en.wikipedia.org/api/rest_v1/page/summary/",
+    ]);
+    assert.ok(page.includes('<meta name="referrer" content="no-referrer">'));
+  });
+
+  it("blocks other network loads ahead of the fragment", () => {
     const page = buildFigureDocument('<img src="https://example.com/pixel.png">');
     const policy = page.indexOf("default-src 'none'");
     assert.ok(policy > -1);
