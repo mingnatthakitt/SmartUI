@@ -40,6 +40,11 @@ A model cannot know image addresses, so it writes the name of an English Wikiped
 
 Option cards put a reply in the message box, quizzes mark the pick and show why, walkthroughs and flashcards step one at a time, and tapping a part of a drawing highlights it.
 
+An explorer lets the reader move a slider or pick a case and watch a graph, its formula and its results update. The model describes it in attributes such as `data-fn="1/x^p"`, and SmartUI's own script reads those formulas and draws it, so no script from the model runs.
+
+<img src="./docs/screenshots/explorer.png" alt="A graph of 1/x² with a slider for the upper limit, an integral and the accumulated area" width="520">
+<img src="./docs/screenshots/explorer-phone.png" alt="A limit explorer at phone width with a slider for the exponent k" width="260">
+
 | Option cards and quizzes | Steps and timelines | Tappable parts |
 | --- | --- | --- |
 | [<img src="./docs/screenshots/choices.png" alt="A selected option card above an answered quiz" width="240">](./docs/screenshots/choices.png) | [<img src="./docs/screenshots/steps.png" alt="A timeline and a flashcard with its answer open" width="240">](./docs/screenshots/steps.png) | [<img src="./docs/screenshots/parts.png" alt="A drivetrain drawing with the chain highlighted" width="240">](./docs/screenshots/parts.png) |
@@ -66,6 +71,7 @@ The model writes ordinary HTML using a small set of class names inside a ` ```fi
 | Model guide | [`src/guide.ts`](./src/guide.ts) | Instructions that teach a model when to draw and which classes to use |
 | Stylesheet | [`src/figure.ts`](./src/figure.ts) | The look of those classes |
 | Figure scripts | [`src/figure.ts`](./src/figure.ts) | Highlight a tapped part, load photos, page through steps, request a reply, fit labels |
+| Explorer script | [`src/explorer.ts`](./src/explorer.ts) | Read formulas, draw graphs and follow sliders and buttons |
 | Page builder | [`src/figure.ts`](./src/figure.ts) | Wraps a fragment with a restrictive content security policy and arrow markers |
 | Frame bridge | [`src/frame.ts`](./src/frame.ts) | Applies your theme, reports height, asks your app to open links |
 

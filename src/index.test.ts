@@ -9,6 +9,7 @@ import {
   readLinkRequest,
   themeMessage,
 } from "./index.ts";
+import { EXPRESSION_SCRIPT } from "./explorer.ts";
 
 describe("buildFigureDocument", () => {
   it("opens the network only for Wikipedia summaries and Wikimedia images", () => {
@@ -94,4 +95,40 @@ it("allows only the built-in scripts in the figure document", () => {
   const actual = /script-src ([^;]+);/.exec(html)?.[1].split(" ");
   assert.ok(expected.length > 0);
   assert.deepEqual(actual, expected);
+});
+
+const parse = new Function(`${EXPRESSION_SCRIPT};return compile;`)() as (
+  source: string,
+) => (scope: Record<string, number>) => number;
+
+describe("explorer formulas", () => {
+  it("follows the usual order of operations", () => {
+    for (const [source, expected] of [
+      ["-x^2", -9],
+      ["2^3^2", 512],
+      ["2^-1", 0.5],
+      ["1 + 2*x - x/3", 6],
+      ["if(x==3, ln(e), 0)", 1],
+      ["max(x, 4) \u2212 min(x, 4)", 1],
+      ["(x>2) * (x<=3)", 1],
+    ] as const) {
+      assert.equal(parse(source)({ x: 3 }), expected, source);
+    }
+  });
+
+  it("reaches nothing but its own names", () => {
+    for (const source of ["constructor", "alert(1)", "x.y", "toString()", "__proto__", "2x", "(1", ""]) {
+      assert.throws(() => parse(source)({ x: 1 }), /Cannot read formula/, source);
+    }
+  });
+});
+
+it("keeps a fragment from adding a refresh tag", () => {
+  for (const tag of [
+    '<meta http-equiv="refresh" content="0;url=https://example.com/">',
+    "<META HTTP-EQUIV=refresh CONTENT=0;url=https://example.com/>",
+    '<meta\nhttp-equiv="refresh" content="0;url=https://example.com/"',
+  ]) {
+    assert.doesNotMatch(buildFigureDocument(tag).split("<body>")[1] ?? "", /<meta/i);
+  }
 });

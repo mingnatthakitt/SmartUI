@@ -24,22 +24,20 @@
   <div class="bar green"><span>DSpark</span><i style="--value:91%"></i><b>91%</b></div>
 </div>
 <!--split-->
-<div class="card">
+<div class="card explorer">
   <div class="title">Trends</div>
   <div class="heading">Latency by batch size (ms)</div>
-  <svg class="chart" viewBox="0 0 680 260">
-    <path class="grid" d="M90 40H650M90 110H650M90 180H650"/><path class="axis" d="M90 220H650"/>
-    <text class="sub end" x="78" y="40">90</text><text class="sub end" x="78" y="110">60</text><text class="sub end" x="78" y="180">30</text>
-    <path class="area blue" d="M110 190L240 160L370 150L500 100L630 60V220H110Z"/>
-    <path class="series blue" d="M110 190L240 160L370 150L500 100L630 60"/>
-    <path class="series orange" d="M110 200L240 190L370 130L500 140L630 120"/>
-    <circle class="dot blue" cx="630" cy="60" r="5"/><circle class="dot orange" cx="630" cy="120" r="5"/>
-    <text class="sub" x="110" y="244">1</text><text class="sub" x="370" y="244">8</text><text class="sub" x="630" y="244">32</text>
+  <div class="controls"><button data-set="k=1" aria-pressed="true">p50</button><button data-set="k=1.8">p99</button></div>
+  <svg class="plot" data-xrange="1 32" data-yrange="0 180">
+    <path class="area blue" data-fn="k*(24+64*(x-1)/31)"/>
+    <path class="series blue" data-fn="k*(24+64*(x-1)/31)"/>
+    <path class="series orange" data-fn="k*(19+38*(x-1)/31)"/>
+    <path class="axis dashed" data-x="b"/>
+    <circle class="dot blue" data-x="b" data-y="k*(24+64*(b-1)/31)" r="5"/><circle class="dot orange" data-x="b" data-y="k*(19+38*(b-1)/31)" r="5"/>
   </svg>
   <div class="legend"><span class="blue">before</span><span class="orange">after</span></div>
-  <table><tr><th>Batch</th><th>Before</th><th>After</th></tr><tr><td>1</td><td>24</td><td>19</td></tr><tr><td>32</td><td>88</td><td>57</td></tr></table>
-  <div class="controls"><button aria-pressed="true">p50</button><button aria-pressed="false">p99</button></div>
-  <input type="range" value="40">
+  <label class="field"><span>Batch size</span><output data-value="b" data-digits="0"></output><input type="range" data-var="b" min="1" max="32" step="1" value="32"></label>
+  <table><tr><th>Batch</th><th>Before</th><th>After</th></tr><tr><td data-value="b" data-digits="0"></td><td data-value="k*(24+64*(b-1)/31)" data-digits="0"></td><td data-value="k*(19+38*(b-1)/31)" data-digits="0"></td></tr></table>
 </div>
 <!--split-->
 <div class="card">
@@ -99,4 +97,30 @@
   <div class="item"><img data-wiki="ETH Zurich" alt="ETH Zurich"><div><div class="heading">1. ETH Zurich · Zurich</div><div class="note green">Illustrative: stipend and housing</div><div>Eight weeks in July and August.</div><div><b>Fit:</b> machine learning systems</div><div class="tags"><a href="https://ethz.ch/">Official site</a></div></div></div>
   <div class="item"><img data-wiki="King's College Chapel, Cambridge" alt="King's College Chapel, Cambridge"><div><div class="heading">2. University of Cambridge · Cambridge</div><div class="note orange">Illustrative: stipend only</div><div>Ten weeks from late June.</div><div><b>Fit:</b> theory and verification</div><div class="tags"><a href="https://www.cam.ac.uk/">Official site</a></div></div></div>
   <div class="item"><img data-wiki="Yasuda Auditorium" alt="Yasuda Auditorium"><div><div class="heading">3. University of Tokyo · Tokyo</div><div class="note green">Illustrative: travel and stipend</div><div>Six weeks from June.</div><div><b>Fit:</b> robotics</div><div class="tags"><a href="https://www.u-tokyo.ac.jp/en/">Official site</a></div></div></div>
+</div>
+<!--split-->
+<div class="card explorer">
+  <div class="heading">Can an infinite interval have finite area?</div>
+  <div class="controls"><button data-set="p=1">1/x</button><button data-set="p=2" aria-pressed="true">1/x²</button><button data-set="p=3">1/x³</button></div>
+  <svg class="plot" data-xrange="1 20" data-yrange="0 1">
+    <path class="area green" data-fn="1/x^p" data-to="10^s"/>
+    <path class="series blue" data-fn="1/x^p"/>
+    <path class="series orange dashed" data-x="10^s"/>
+  </svg>
+  <label class="field"><span>Upper limit b (logarithmic scale)</span><output data-value="10^s" data-digits="1"></output><input type="range" data-var="s" min="0" max="3" step="0.01" value="1"></label>
+  <math display="block"><mrow><msubsup><mo>∫</mo><mn>1</mn><mn data-value="10^s" data-digits="1"></mn></msubsup><mfrac><mn>1</mn><msup><mi>x</mi><mn data-value="p"></mn></msup></mfrac><mi>d</mi><mi>x</mi></mrow></math>
+  <div class="stats"><div class="stat"><small>Accumulated area</small><b data-value="if(p==1, ln(10^s), (1-(10^s)^(1-p))/(p-1))" data-digits="5"></b></div><div class="stat"><small>Limit as b → ∞</small><b class="green" data-value="if(p==1, 1/0, 1/(p-1))" data-digits="2"></b></div></div>
+  <div class="caption">The graph shows x up to 20; the integral uses the whole interval.</div>
+</div>
+<!--split-->
+<div class="card explorer">
+  <div class="field"><div class="heading"><math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>tan</mi><mi>k</mi></msup><mfrac><mrow><mi>π</mi><mi>x</mi></mrow><mn>2</mn></mfrac><mi>ln</mi><mi>x</mi></math></div><output>k = <span data-value="k" data-digits="1"></span></output></div>
+  <svg class="plot" data-xrange="0.5 1" data-yrange="-4 0">
+    <path class="axis dashed" data-y="-2/pi"/><text class="sub start" data-x="0.51" data-y="-0.4">−2/π</text>
+    <path class="axis red dashed" data-x="1"/>
+    <path class="series blue" data-fn="tan(pi*x/2)^k * ln(x)"/>
+  </svg>
+  <div><input type="range" data-var="k" min="-2" max="2" step="0.1" value="1.3" aria-label="k"><div class="ticks"><span>−2</span><span>−1</span><span>0</span><span>1</span><span>2</span></div></div>
+  <div class="field"><span>Limit as x → 1⁻</span><output class="green" data-when="k<1">0</output><output class="green" data-when="k==1">−2/π</output><output class="red" data-when="k>1">−∞</output></div>
+  <div class="caption">Move the slider to see why k = 1 is the critical boundary.</div>
 </div>

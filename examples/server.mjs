@@ -9,6 +9,7 @@ const files = [
   "examples/samples.html",
   "src/index.ts",
   "src/figure.ts",
+  "src/explorer.ts",
   "src/frame.ts",
   "src/guide.ts",
   "src/web.ts",
