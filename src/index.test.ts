@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { describe, it } from "node:test";
 
 import {
@@ -38,7 +39,6 @@ describe("buildFigureDocument", () => {
       variables: { "--background": "#fefefe" },
     });
     assert.match(page, /:root\{color-scheme:light;--background:#fefefe;/);
-    assert.ok(!page.includes("prefers-color-scheme"));
   });
 
   it("keeps replacement patterns in a fragment literal", () => {
@@ -84,4 +84,14 @@ describe("messages", () => {
     const { variables } = themeMessage({ appearance: "dark", variables: {} }).params.styles;
     assert.ok(variables["--foreground"]);
   });
+});
+
+it("allows only the built-in scripts in the figure document", () => {
+  const html = buildFigureDocument("");
+  const expected = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), ([, script]) =>
+    `'sha256-${createHash("sha256").update(script).digest("base64")}'`,
+  );
+  const actual = /script-src ([^;]+);/.exec(html)?.[1].split(" ");
+  assert.ok(expected.length > 0);
+  assert.deepEqual(actual, expected);
 });

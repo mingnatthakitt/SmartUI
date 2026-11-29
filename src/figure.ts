@@ -136,9 +136,20 @@ const ARROW_MARKERS = ["", "blue", "orange", "green", "red"]
   )
   .join("");
 
+// Only SmartUI's built-in scripts can run. The test suite verifies these hashes against the
+// document output so edits to a script must also update its entry here.
+const BUILT_IN_SCRIPT_HASHES = [
+  "'sha256-rvREQa3ReKej/CNMaEm3uHVkVNv1bUC6/ZjwP3UAuiU='",
+  "'sha256-nagGO2wWpqWuQv5fbb5bd+M2SuSWB+/5DvP1W7U1mWU='",
+  "'sha256-Ke4MCXNGObCY8GFHRM7TQ80tURZHQ5Cd7+IkoT9cjT8='",
+  "'sha256-cJZr2W0OJxlJbL7gX3D1gIuOAuYn0Kb+w65HIbGub6o='",
+  "'sha256-hGsRtZQxDrr0MJkjMlLVjqGdd1nId9fIhrsN49MyzpY='",
+  "'sha256-PK81dy4MY3x0I5Df1sBmla5KEMJ9gCXWcQy1aaSOSjM='",
+].join(" ");
+
 // Replies can carry text a model copied from elsewhere, so a figure may only read Wikipedia page
 // summaries and show Wikimedia images. Widening this lets figure code send data to other hosts.
-const FIGURE_CONTENT_SECURITY_POLICY = `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src ${PHOTO_LOOKUP_URL}; font-src data:; form-action 'none'; base-uri 'none'`;
+const FIGURE_CONTENT_SECURITY_POLICY = `default-src 'none'; script-src ${BUILT_IN_SCRIPT_HASHES}; style-src 'unsafe-inline'; img-src data: https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src ${PHOTO_LOOKUP_URL}; font-src data:; form-action 'none'; base-uri 'none'`;
 
 // A model cannot know image addresses, so it names a Wikipedia article and gets that article's lead
 // photo. Only Commons files are shown: other Wikipedia images, such as logos, are not freely licensed.

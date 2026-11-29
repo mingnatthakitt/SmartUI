@@ -2,23 +2,33 @@
 
 Answers you can look at. A model draws diagrams, charts, dashboards, photo lists, trip plans and tappable drawings inside its reply, and your app renders them in a sandboxed frame.
 
-SmartUI is not tied to one model provider or UI framework. It has no dependencies. The only thing a figure loads from the network is [photos from Wikimedia](#photos).
+SmartUI works with any model provider that can return Markdown and has no runtime dependencies in the core library. Use it in a chat, a report, a learning app, or anywhere else you can render a figure. [Wikimedia photos](#photos) are optional.
 
-> Early extraction: the core works, but there is no package on a registry, no build step and no framework wrapper yet. See [What is left to do](#what-is-left-to-do).
+![An assistant reply with interactive diagrams between paragraphs](./docs/screenshots/in-app.png)
 
-![A chat reply with a diagram drawn between its paragraphs](./docs/screenshots/in-app.png)
+This screenshot shows SmartUI in its original host app. Your app supplies its own sidebar, composer, and controls.
 
-The screenshots that show a full chat app come from the app SmartUI was first built in. The toggle, sidebar and composer are that app's, not part of this library.
+## Install the agent skill
+
+Run this from the app you want to integrate with SmartUI:
+
+```bash
+npx skills add mingnatthakitt/SmartUI --skill smartui
+```
+
+Then ask your agent to “Use the SmartUI skill to add interactive figures to this app.” The skill guides the agent through installing the runtime, configuring the model prompt, rendering figure blocks, and connecting replies to your app. It works with an app you can edit or extend through a renderer plugin.
+
+Electron apps render SmartUI inside their existing web frontend. The skill includes an [Electron integration recipe](./skills/smartui/references/electron.md) for figure rendering, draft replies, and confirmed external links.
 
 ## What it can draw
 
 | Diagrams | Dashboards |
 | --- | --- |
-| ![Three model designs drawn as connected diagrams](./docs/screenshots/diagrams.png) | ![A support dashboard with stat tiles, a line chart and bar lists](./docs/screenshots/dashboard.png) |
+| [<img src="./docs/screenshots/diagrams.png" alt="Three model designs drawn as connected diagrams" width="360">](./docs/screenshots/diagrams.png) | [<img src="./docs/screenshots/dashboard.png" alt="A support dashboard with stat tiles, a line chart and bar lists" width="360">](./docs/screenshots/dashboard.png) |
 
 | Charts | Trips and schedules | Labelled drawings |
 | --- | --- | --- |
-| ![Bar lists and a line chart](./docs/screenshots/charts.png) | ![A day-by-day trip timeline with a photo of each place](./docs/screenshots/trip.png) | ![A labelled bicycle drawing with part details](./docs/screenshots/drawing.png) |
+| [<img src="./docs/screenshots/charts.png" alt="Bar lists and a line chart" width="240">](./docs/screenshots/charts.png) | [<img src="./docs/screenshots/trip.png" alt="A day-by-day trip timeline with a photo of each place" width="240">](./docs/screenshots/trip.png) | [<img src="./docs/screenshots/drawing.png" alt="A labelled bicycle drawing with part details" width="240">](./docs/screenshots/drawing.png) |
 
 ### Photos
 
@@ -32,7 +42,7 @@ Option cards put a reply in the message box, quizzes mark the pick and show why,
 
 | Option cards and quizzes | Steps and timelines | Tappable parts |
 | --- | --- | --- |
-| ![A selected option card above an answered quiz](./docs/screenshots/choices.png) | ![A timeline and a flashcard with its answer open](./docs/screenshots/steps.png) | ![A drivetrain drawing with the chain highlighted](./docs/screenshots/parts.png) |
+| [<img src="./docs/screenshots/choices.png" alt="A selected option card above an answered quiz" width="240">](./docs/screenshots/choices.png) | [<img src="./docs/screenshots/steps.png" alt="A timeline and a flashcard with its answer open" width="240">](./docs/screenshots/steps.png) | [<img src="./docs/screenshots/parts.png" alt="A drivetrain drawing with the chain highlighted" width="240">](./docs/screenshots/parts.png) |
 
 ### Themes and phones
 
@@ -49,13 +59,13 @@ Photos in these screenshots come from Wikimedia Commons. Each link names the aut
 
 ## How it works
 
-There are no custom elements or web components. The model writes ordinary HTML using a small set of class names inside a ` ```figure ` code fence, and SmartUI turns that fragment into a complete page for an iframe or WebView.
+The model writes ordinary HTML using a small set of class names inside a ` ```figure ` code fence, and SmartUI turns that fragment into a complete page for an iframe or WebView.
 
 | Piece | Where | What it does |
 | --- | --- | --- |
 | Model guide | [`src/guide.ts`](./src/guide.ts) | Instructions that teach a model when to draw and which classes to use |
 | Stylesheet | [`src/figure.ts`](./src/figure.ts) | The look of those classes |
-| Five small scripts | [`src/figure.ts`](./src/figure.ts) | Highlight a tapped part, load photos, page through steps, request a reply, fit labels |
+| Figure scripts | [`src/figure.ts`](./src/figure.ts) | Highlight a tapped part, load photos, page through steps, request a reply, fit labels |
 | Page builder | [`src/figure.ts`](./src/figure.ts) | Wraps a fragment with a restrictive content security policy and arrow markers |
 | Frame bridge | [`src/frame.ts`](./src/frame.ts) | Applies your theme, reports height, asks your app to open links |
 
@@ -73,55 +83,62 @@ Then open <http://localhost:4173>. The sample figures are in [`examples/samples.
 
 ## Add it to your app
 
-The source is TypeScript. Until there is a published package, copy `src/` into your project or build it with your own bundler.
+Install the runtime from Git. Add `#<commit-or-tag>` to pin a revision.
+
+```bash
+npm install git+https://github.com/mingnatthakitt/SmartUI.git
+```
 
 ### 1. Ask the model for figures
 
-Give users a switch. When it is on, append the guide to the message you send to the model (or to the system prompt).
+Append `FIGURE_GUIDE` to your app's model instructions for requests that support figures.
 
 ```ts
-import { FIGURE_GUIDE } from "./smartui/index.ts";
+import { FIGURE_GUIDE } from "@mingnatthakitt/smartui";
 
-const prompt = smartUiOn ? `${userMessage}\n\n${FIGURE_GUIDE}` : userMessage;
+const instructions = smartUiOn
+  ? [systemInstructions, FIGURE_GUIDE].filter(Boolean).join("\n\n")
+  : systemInstructions;
 ```
 
-### 2. Find figure blocks in the reply
+### 2. Find the completed figure blocks
 
-In your Markdown renderer, treat a fenced block whose language is `figure` (`FIGURE_FENCE_LANGUAGE`) as a figure. While the reply is streaming, show a placeholder and render only once the closing fence has arrived.
+In the Markdown renderer, match fenced code blocks whose language is exactly `FIGURE_FENCE_LANGUAGE`. Render the HTML between the fences in place, with the rest of the answer rendered as regular Markdown. Hold a figure while streaming until its closing fence arrives. If your parser cannot identify a closing fence, wait for message completion and check the source before rendering.
 
-### 3. Render each figure in a sandbox
+### 3. Render in your app
+
+For plain web apps, register the `<smart-ui>` element and assign the fragment from the Markdown renderer.
 
 ```ts
-import { buildFigureDocument, defaultTheme } from "./smartui/index.ts";
+import { defineSmartUi } from "@mingnatthakitt/smartui/web";
 
-const frame = document.createElement("iframe");
-frame.setAttribute("sandbox", "allow-scripts");
-frame.srcdoc = buildFigureDocument(fragment, defaultTheme("dark"));
+defineSmartUi();
+const figure = document.createElement("smart-ui");
+figure.title = "Interactive figure";
+figure.fragment = fragment;
+figure.addEventListener("smartui-reply", ({ detail }) => setDraft(detail));
+figure.addEventListener("smartui-link", ({ detail }) => confirmAndOpen(detail));
+container.append(figure);
 ```
 
-### 4. Listen to the frame
+For React, use the component. In React Native, install `react-native-webview` in your app and change the import to `@mingnatthakitt/smartui/react-native`.
 
-Only trust messages whose `event.source` is a frame you created.
+```tsx
+import { SmartUiFigure } from "@mingnatthakitt/smartui/react";
 
-```ts
-import { readContentHeight, readFigureReply, readLinkRequest } from "./smartui/index.ts";
-
-addEventListener("message", (event) => {
-  if (event.source !== frame.contentWindow) return;
-  const height = readContentHeight(event.data);
-  if (height) frame.style.height = `${height}px`;
-  const reply = readFigureReply(event.data);
-  if (reply) fillMessageBox(reply);
-  const url = readLinkRequest(event.data);
-  if (url) confirmAndOpen(url);
-});
+<SmartUiFigure
+  fragment={fragment}
+  title="Interactive figure"
+  onReply={setDraft}
+  onLink={confirmAndOpen}
+/>
 ```
 
-`fillMessageBox` and `confirmAndOpen` are yours to write.
+`setDraft` updates the existing draft without submitting it. `confirmAndOpen` shows and confirms the URL before opening. If your app uses a different renderer, call `buildFigureDocument(fragment, theme)` and load the result in a sandboxed iframe or WebView. For an iframe you manage, verify `event.source === frame.contentWindow` before decoding messages.
 
 ## Theme
 
-Pass `{ appearance, variables }` to `buildFigureDocument`. Anything you leave out keeps its default. To change the theme of a loaded figure, post `themeMessage(theme)` to its frame.
+Pass `{ appearance, variables }` as the component or element’s `theme`, or as the second argument to `buildFigureDocument`. The component and element update the theme without reloading the figure. If you manage the iframe, post `themeMessage(theme)` to its window. Omit the theme to follow the system preference.
 
 | Variable | Used for |
 | --- | --- |
@@ -145,29 +162,32 @@ The theme goes the other way as `ui/notifications/host-context-changed`.
 A figure is model output, and models can repeat text they read elsewhere. Treat it as untrusted.
 
 - Keep the frame sandboxed. **Never add `allow-same-origin`.**
-- The page's content security policy allows two kinds of network request: Wikipedia page summaries (`https://en.wikipedia.org/api/rest_v1/page/summary/`) and images from `upload.wikimedia.org` and `thumb.wikimedia.org`. Scripts, fonts and everything else cannot load from outside. Widening the policy lets figure code send data to other hosts.
+- The figure CSP runs SmartUI’s built-in scripts by hash and permits Wikipedia page summaries and images from Wikimedia. Keep those restrictions when embedding figures.
 - When a figure shows photos, Wikimedia receives the article titles and the viewer's IP address.
-- Never send a reply automatically. Put it in the message box and let the person send it. A script inside a figure can post a reply without a click.
-- Show the address before opening a link. A script inside a figure can request one too.
+- Put reply requests in the message box and let the person send them.
+- Show the address and get confirmation before opening a link.
 - The policy does not stop a frame from navigating itself. Watch for unexpected navigation if that matters in your app.
-- If your own page has a content security policy, an `srcdoc` frame inherits it. It must allow inline scripts and styles, or figures will not work. For photos it must also allow the summary address in `connect-src` and the two image hosts in `img-src`.
+- An `srcdoc` frame inherits your host page’s CSP. The inherited policy must permit the built-in scripts and inline styles. For photos it must also permit `https://en.wikipedia.org/api/rest_v1/page/summary/` in `connect-src` and `https://upload.wikimedia.org` and `https://thumb.wikimedia.org` in `img-src`.
 
-## WebViews
+## Development
 
-In React Native, pass the page from `buildFigureDocument` to a WebView. A reply arrives through `onMessage` as a JSON string, so parse it before calling `readFigureReply`. The height and link messages are only sent to a parent frame: measure the height with your own injected script, and open links from the WebView's navigation callback, blocking other navigation there.
-
-## What is left to do
-
-- Pick a package name that is free to use, then add a build that emits JavaScript and type declarations.
-- A `<smart-ui>` custom element that wraps the sandbox and messages, then thin React and React Native components over the same core.
-- Tests that run the guide against real models and check what they draw.
-
-## Tests
+Use Node 22.18 or newer to run the source demo and checks.
 
 ```bash
+npm ci
+npm run build
 npm test
 ```
 
+Run the model-output checks against an OpenAI-compatible chat completions endpoint. Set `SMARTUI_EVAL_API_KEY` in the environment if the endpoint requires it.
+
+```bash
+SMARTUI_EVAL_URL=https://your-provider.example/v1/chat/completions \
+SMARTUI_EVAL_MODELS=your-model npm run eval:models
+```
+
+The checks request a chart, diagram, and choice from each model and verify the figure fences and expected markup.
+
 ## License
 
-[MIT](./LICENSE). The code was extracted from an app built on an MIT-licensed project, and its copyright notice is kept in the license file.
+[Apache License 2.0](./LICENSE). Wikimedia images retain the licenses listed on their file pages.
