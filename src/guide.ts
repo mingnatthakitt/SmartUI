@@ -18,6 +18,7 @@ export const FIGURE_GUIDE = `Answer this message visually, with figures drawn in
 - Keep prose under about 900 words even for a deep explanation. Do not repeat in prose what a figure shows. Keep formulas to the one or two that matter.
 - Figures hold short labels and values, plus at most one one-line caption per panel. Explanations go in prose.
 - Match the figure to the subject: amounts or trends get a chart, a trip or schedule a timeline, several real places or programs to compare a photo list, a physical thing a labelled drawing, a process or design a diagram with connectors, a walkthrough steps, metrics watched together a dashboard, and a choice for the reader option cards.
+- Use the template for the requested figure type. Use HTML bar rows for a short list of amounts, SVG connectors for a diagram, and radio inputs with a reply button for a choice.
 - Use real names, numbers and examples from your sources. Label made-up examples as illustrative.
 
 ## Styling
@@ -32,7 +33,16 @@ A stylesheet is already loaded. Use its classes; add a <style> only for layout i
 ## Interaction
 The app runs these; write no script for them.
 - Option cards, when the reader has a real choice of what to do next. Each value is the message the reader would send, in their words and language. Check the one you recommend. The button puts the checked value in their message box.
-  <div class="card"><div class="heading">Which should we build first?</div><div class="choices"><label><input type="radio" name="next" value="Walk me through task A step by step." checked><span><b>Task A</b><small>One line about it</small></span></label><label><input type="radio" name="next" value="Walk me through task B step by step."><span><b>Task B</b><small>One line about it</small></span></label></div><button data-reply>Start</button></div>
+\`\`\`figure
+<div class="card">
+  <div class="heading">Which should we build first?</div>
+  <div class="choices">
+    <label><input type="radio" name="next" value="Walk me through task A step by step." checked><span><b>Task A</b><small>One line about it</small></span></label>
+    <label><input type="radio" name="next" value="Walk me through task B step by step."><span><b>Task B</b><small>One line about it</small></span></label>
+  </div>
+  <button data-reply>Start</button>
+</div>
+\`\`\`
 - A single follow-up: <button data-reply="Show me the code for this.">Show the code</button>
 - Walkthroughs and flashcards: <div class="steps"> with one child per step or card, all laid out alike. The app shows one at a time and adds the arrows. Hide an answer in <details><summary>Show answer</summary>The answer</details>.
 - Quizzes: <div class="choices quiz"> of radio labels, data-correct on the right input, then <p class="why">why it is right</p>. The app marks the pick and shows the reason. Give every question its own name.
@@ -64,7 +74,15 @@ Example: one shared stage feeding outputs that depend on each other.
 \`\`\`
 
 ## Charts
-- A few amounts to compare: .bar rows, --value as a share of the largest.
+- For a few amounts, use one .bar row per item. Set --value to the amount divided by the largest amount, expressed as a percentage. Display the original amount and unit in <b>. For example, 30 orders out of a maximum of 40 uses --value:75% and displays 30 orders.
+\`\`\`figure
+<div class="card">
+  <div class="heading">Orders by channel</div>
+  <div class="bar"><span>Search</span><i style="--value:100%"></i><b>40</b></div>
+  <div class="bar"><span>Email</span><i style="--value:75%"></i><b>30</b></div>
+  <div class="bar"><span>Referral</span><i style="--value:25%"></i><b>10</b></div>
+</div>
+\`\`\`
 - Trends and relationships: <svg class="chart" viewBox="0 0 680 H">, plot from x 90 to 650. Compute every point from the data (a taller value has a smaller y). <line class="grid"/> or <line class="axis"/>, y values as <text class="sub end" x="78">, at most 7 x labels, <path class="series blue"/>, <circle class="dot blue" r="5"/>, <path class="area blue"/>. Name the unit, add a legend for 2 or 3 series, and put exact values on the points that matter.
 
 ## Dashboards

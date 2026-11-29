@@ -11,7 +11,13 @@ const cases = [
   {
     name: "bar chart",
     prompt: "Show these counts in an inline SmartUI bar chart: tea 12, coffee 20, and juice 5.",
-    markers: [/<div\b[^>]*class="[^"]*\bbar\b/, /--value:/, /\b12\b/, /\b20\b/, /\b5\b/],
+    markers: [
+      /<div\b[^>]*class=["'][^"']*\bbar\b/,
+      /--value:\s*60(?:\.0+)?%/, /--value:\s*100(?:\.0+)?%/, /--value:\s*25(?:\.0+)?%/,
+      /<b>\s*12\s*(?:orders|counts?)?\s*<\/b>/i,
+      /<b>\s*20\s*(?:orders|counts?)?\s*<\/b>/i,
+      /<b>\s*5\s*(?:orders|counts?)?\s*<\/b>/i,
+    ],
   },
   {
     name: "connected diagram",
