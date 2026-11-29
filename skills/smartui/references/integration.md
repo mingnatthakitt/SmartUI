@@ -57,6 +57,38 @@ import { SmartUiFigure } from "@mingnatthakitt/smartui/react";
 
 In apps with server components, put the renderer and its event handlers in a client component. Use stable keys from the app's message and fenced-block identities. On platforms without a sandboxed renderer, keep the original code or provide a text fallback.
 
+## Custom desktop or web renderers
+
+Use the core exports if the app already manages its own iframe or runs a web frontend inside a desktop shell. The same approach works with a server-rendered app in any language. Import SmartUI in the browser-side module that mounts the figure.
+
+```ts
+import {
+  buildFigureDocument, readContentHeight, readFigureReply, readLinkRequest,
+} from "@mingnatthakitt/smartui";
+
+const frame = document.createElement("iframe");
+frame.title = "Interactive figure";
+frame.setAttribute("sandbox", "allow-scripts");
+frame.style.width = "100%";
+
+const receive = (event: MessageEvent) => {
+  if (event.source !== frame.contentWindow) return;
+  const height = readContentHeight(event.data);
+  if (height) frame.style.height = `${Math.min(height, 10_000)}px`;
+  const reply = readFigureReply(event.data);
+  if (reply) setDraft(reply);
+  const url = readLinkRequest(event.data);
+  if (url) confirmAndOpen(url);
+};
+
+window.addEventListener("message", receive);
+frame.srcdoc = buildFigureDocument(completedFenceContent, theme);
+figureSlot.append(frame);
+// On unmount, remove the message listener and the iframe.
+```
+
+For a native WebView outside React Native, put the sandboxed iframe in a small host page and relay its validated events using the framework's native bridge. Grant bridge access to the host page only and restrict WebView navigation. If the host has no way to embed a sandboxed document, keep its regular text output.
+
 ## Test the host
 
 Feed this assistant message into the real Markdown path with the model bypassed:

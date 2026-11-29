@@ -1,17 +1,17 @@
 ---
 name: smartui
-description: Integrate SmartUI into an existing chat or other application to render diagrams, charts, dashboards, timelines, quizzes, photo lists, and interactive choices from model replies. Use when wiring up the SmartUI prompt guide, figure fences, sandboxed rendering, or reply and link callbacks in a web, React, or React Native app.
+description: Integrate SmartUI into an existing chat or other application to render diagrams, charts, dashboards, timelines, quizzes, photo lists, and interactive choices from model replies. Use when wiring up the SmartUI prompt guide, figure fences, sandboxed iframe or WebView rendering, or reply and link callbacks.
 license: Apache-2.0
-compatibility: Git and a JavaScript package manager to install the library. Rendering needs a browser with iframe support or a React Native app with react-native-webview.
+compatibility: Git and a JavaScript package manager to install the library. Rendering needs a sandboxed iframe or an isolated WebView.
 ---
 
 # Integrate SmartUI
 
-Use the app's existing model provider, Markdown renderer, and draft or input state. Work from the app's repository. The skill supplies integration instructions. Install the SmartUI runtime as a project dependency.
+Use the app's existing model provider, Markdown renderer, and draft or input state. Work in the app's repository or through its supported renderer plugin API. Install the SmartUI runtime in the part of the project that renders figures.
 
 1. Find where the app composes instructions for its model, renders assistant messages, tracks streaming completion, and handles drafts and outbound links. In a non-chat app, identify the equivalent output and interaction callbacks.
 2. Add the runtime using the project's package manager and a SmartUI Git revision. See [Integration examples](references/integration.md) for the install command and the renderer for each platform.
 3. Import `FIGURE_GUIDE` from the same runtime version you render with. Append it to the model instructions only when this response supports SmartUI. Use the provider's existing system or developer instruction field where available. For developer-authored figures, supply the HTML fragment directly.
 4. In the Markdown renderer, recognize the exact `FIGURE_FENCE_LANGUAGE` language on assistant code blocks and pass the fragment inside that fence to SmartUI. Preserve surrounding Markdown, user-authored code, and other fenced code blocks. While streaming, use a placeholder until the response completes unless the parser can confirm the fence has closed. If a finished response contains an unclosed fence, show the original block as code.
-5. Use `SmartUiFigure` from the React or React Native entry point, or register `<smart-ui>` from the web entry point. Keep generated HTML in the figure's sandbox. Route replies to the existing draft state without submitting. Route link requests through the app's confirmation UI. Use the app's light or dark theme and give each figure an accessible title.
+5. Use `SmartUiFigure` for React or React Native, `<smart-ui>` for web frontends, or `buildFigureDocument` for a custom iframe or WebView renderer. Keep generated HTML in the figure's sandbox. Route replies to the existing draft state without submitting. Route link requests through the app's confirmation UI. Use the app's light or dark theme and give each figure an accessible title. If the host offers only a prompt setting and renders plain Markdown, use its normal Markdown output until a renderer extension is available.
 6. Test in the host app with a static figure before checking the configured model. Check mixed Markdown, a partial stream, multiple figures, reply buttons, link confirmation, theme changes, and a narrow viewport. See [Integration examples](references/integration.md) for a sample figure and the test checklist.

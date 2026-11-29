@@ -4,6 +4,10 @@ Answers you can look at. A model draws diagrams, charts, dashboards, photo lists
 
 SmartUI works with any model provider that can return Markdown and has no runtime dependencies in the core library. Use it in a chat, a report, a learning app, or anywhere else you can render a figure. [Wikimedia photos](#photos) are optional.
 
+![An assistant reply with interactive diagrams between paragraphs](./docs/screenshots/in-app.png)
+
+This screenshot shows SmartUI in its original host app. Your app supplies its own sidebar, composer, and controls.
+
 ## Install the agent skill
 
 Run this from the app you want to integrate with SmartUI:
@@ -12,13 +16,13 @@ Run this from the app you want to integrate with SmartUI:
 npx skills add mingnatthakitt/SmartUI --skill smartui
 ```
 
-Then ask your agent to “Use the SmartUI skill to add interactive figures to this app.” The skill guides the agent through installing the runtime, configuring the model prompt, rendering figure blocks, and connecting replies to your app.
+Then ask your agent to “Use the SmartUI skill to add interactive figures to this app.” The skill guides the agent through installing the runtime, configuring the model prompt, rendering figure blocks, and connecting replies to your app. It works with an app you can edit or extend through a renderer plugin.
 
 ## What it can draw
 
 | Diagrams | Dashboards |
 | --- | --- |
-| ![Three model designs drawn as connected diagrams](./docs/screenshots/diagrams.png) | ![A store dashboard with stat tiles, a line chart and bar lists](./docs/screenshots/dashboard.png) |
+| ![Three model designs drawn as connected diagrams](./docs/screenshots/diagrams.png) | ![A support dashboard with stat tiles, a line chart and bar lists](./docs/screenshots/dashboard.png) |
 
 | Charts | Trips and schedules | Labelled drawings |
 | --- | --- | --- |
