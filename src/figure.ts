@@ -66,6 +66,7 @@ img[data-wiki]{display:block;width:120px;aspect-ratio:1;object-fit:cover;color:t
 .tags a{color:var(--muted-foreground);text-decoration:none}
 .credit{margin-top:8px;font:10.5px var(--font-mono,monospace);color:var(--muted-foreground);text-align:end}
 [data-part]{cursor:pointer}
+math[display="block"]{max-width:100%;padding:4px 0;overflow:auto hidden}
 .detail{padding:7px 10px;font-size:13px;border:1px solid transparent;border-radius:8px}
 .detail.on{background:var(--fill);border-color:var(--tone,var(--primary))}
 .choices{display:grid;gap:6px}

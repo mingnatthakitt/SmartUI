@@ -136,6 +136,10 @@ import { SmartUiFigure } from "@mingnatthakitt/smartui/react";
 
 `setDraft` updates the existing draft without submitting it. `confirmAndOpen` shows and confirms the URL before opening. If your app uses a different renderer, call `buildFigureDocument(fragment, theme)` and load the result in a sandboxed iframe or WebView. For an iframe you manage, verify `event.source === frame.contentWindow` before decoding messages.
 
+### Formulas
+
+A figure draws MathML, which the browser renders itself, but not LaTeX. The guide asks the model to write LaTeX in the reply text between dollar signs, so typeset it in your Markdown renderer (for example with KaTeX) or edit that line of the guide.
+
 ## Theme
 
 Pass `{ appearance, variables }` as the component or element’s `theme`, or as the second argument to `buildFigureDocument`. The component and element update the theme without reloading the figure. If you manage the iframe, post `themeMessage(theme)` to its window. Omit the theme to follow the system preference.

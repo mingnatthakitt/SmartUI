@@ -16,6 +16,7 @@ export const FIGURE_GUIDE = `Answer this message visually, with figures drawn in
 - Give the central mechanism of the answer this kind of diagram.
 - At most one table in a reply.
 - Keep prose under about 900 words even for a deep explanation. Do not repeat in prose what a figure shows. Keep formulas to the one or two that matter.
+- Write formulas in the prose as LaTeX: $x^2$ inline, or a line of $$ above and below. A figure cannot draw LaTeX: inside one, write HTML formulas as <math> (MathML) and SVG text in plain characters such as x², √ and Σ.
 - Figures hold short labels and values, plus at most one one-line caption per panel. Explanations go in prose.
 - Match the figure to the subject: amounts or trends get a chart, a trip or schedule a timeline, several real places or programs to compare a photo list, a physical thing a labelled drawing, a process or design a diagram with connectors, a walkthrough steps, metrics watched together a dashboard, and a choice for the reader option cards.
 - Use the template for the requested figure type. Use HTML bar rows for a short list of amounts, SVG connectors for a diagram, and radio inputs with a reply button for a choice.
