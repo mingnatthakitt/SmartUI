@@ -24,11 +24,11 @@ Electron apps render SmartUI inside their existing web frontend. The skill inclu
 
 | Diagrams | Dashboards |
 | --- | --- |
-| ![Three model designs drawn as connected diagrams](./docs/screenshots/diagrams.png) | ![A support dashboard with stat tiles, a line chart and bar lists](./docs/screenshots/dashboard.png) |
+| [<img src="./docs/screenshots/diagrams.png" alt="Three model designs drawn as connected diagrams" width="360">](./docs/screenshots/diagrams.png) | [<img src="./docs/screenshots/dashboard.png" alt="A support dashboard with stat tiles, a line chart and bar lists" width="360">](./docs/screenshots/dashboard.png) |
 
 | Charts | Trips and schedules | Labelled drawings |
 | --- | --- | --- |
-| ![Bar lists and a line chart](./docs/screenshots/charts.png) | ![A day-by-day trip timeline with a photo of each place](./docs/screenshots/trip.png) | ![A labelled bicycle drawing with part details](./docs/screenshots/drawing.png) |
+| [<img src="./docs/screenshots/charts.png" alt="Bar lists and a line chart" width="240">](./docs/screenshots/charts.png) | [<img src="./docs/screenshots/trip.png" alt="A day-by-day trip timeline with a photo of each place" width="240">](./docs/screenshots/trip.png) | [<img src="./docs/screenshots/drawing.png" alt="A labelled bicycle drawing with part details" width="240">](./docs/screenshots/drawing.png) |
 
 ### Photos
 
@@ -42,7 +42,7 @@ Option cards put a reply in the message box, quizzes mark the pick and show why,
 
 | Option cards and quizzes | Steps and timelines | Tappable parts |
 | --- | --- | --- |
-| ![A selected option card above an answered quiz](./docs/screenshots/choices.png) | ![A timeline and a flashcard with its answer open](./docs/screenshots/steps.png) | ![A drivetrain drawing with the chain highlighted](./docs/screenshots/parts.png) |
+| [<img src="./docs/screenshots/choices.png" alt="A selected option card above an answered quiz" width="240">](./docs/screenshots/choices.png) | [<img src="./docs/screenshots/steps.png" alt="A timeline and a flashcard with its answer open" width="240">](./docs/screenshots/steps.png) | [<img src="./docs/screenshots/parts.png" alt="A drivetrain drawing with the chain highlighted" width="240">](./docs/screenshots/parts.png) |
 
 ### Themes and phones
 
