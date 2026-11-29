@@ -10,6 +10,8 @@ npm install git+https://github.com/mingnatthakitt/SmartUI.git
 
 Pin the tested SmartUI revision with `#<commit-or-tag>` once you select it. Allow the dependency's build step when your package manager asks. The import name is `@mingnatthakitt/smartui`. The runtime builds from Git and does not require a registry release. On React Native, install and link `react-native-webview` using your framework's instructions (for example, `npx expo install react-native-webview` in an Expo app).
 
+Use the recipe that matches the app's renderer. A desktop shell with a web frontend can use the same web components, with link handling adapted to the shell. For Electron, see the [Electron recipe](electron.md).
+
 ## Prompt and Markdown
 
 ```ts

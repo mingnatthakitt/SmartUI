@@ -18,6 +18,8 @@ npx skills add mingnatthakitt/SmartUI --skill smartui
 
 Then ask your agent to “Use the SmartUI skill to add interactive figures to this app.” The skill guides the agent through installing the runtime, configuring the model prompt, rendering figure blocks, and connecting replies to your app. It works with an app you can edit or extend through a renderer plugin.
 
+Electron apps render SmartUI inside their existing web frontend. The skill includes an [Electron integration recipe](./skills/smartui/references/electron.md) for figure rendering, draft replies, and confirmed external links.
+
 ## What it can draw
 
 | Diagrams | Dashboards |
