@@ -11,6 +11,7 @@ const files = [
   "src/figure.ts",
   "src/frame.ts",
   "src/guide.ts",
+  "src/web.ts",
 ];
 const port = Number(process.env.PORT ?? 4173);
 

@@ -54,9 +54,9 @@ Example: one shared stage feeding outputs that depend on each other.
     <rect class="box orange" x="270" y="120" width="140" height="56" rx="12"/><text x="340" y="148">Step</text>
     <rect class="box orange" x="500" y="120" width="140" height="56" rx="12"/><text x="570" y="148">Step</text>
     <path class="wire orange" d="M110 176V196M340 176V196M570 176V196"/>
-    <rect class="box green" x="70" y="196" width="80" height="44" rx="10"/><text x="110" y="218">T1</text>
-    <rect class="box green" x="300" y="196" width="80" height="44" rx="10"/><text x="340" y="218">T2</text>
-    <rect class="box green" x="530" y="196" width="80" height="44" rx="10"/><text x="570" y="218">T3</text>
+    <rect class="box green" x="70" y="196" width="80" height="44" rx="10"/><text x="110" y="218">A</text>
+    <rect class="box green" x="300" y="196" width="80" height="44" rx="10"/><text x="340" y="218">B</text>
+    <rect class="box green" x="530" y="196" width="80" height="44" rx="10"/><text x="570" y="218">C</text>
     <path class="link orange" d="M150 218H225V148H270M380 218H455V148H500"/>
   </svg>
   <div class="caption">Each output feeds the next step.</div>
