@@ -42,6 +42,8 @@ Option cards put a reply in the message box, quizzes mark the pick and show why,
 
 An explorer lets the reader move a slider or pick a case and watch a graph, its formula and its results update. The model describes it in attributes such as `data-fn="1/x^p"`, and SmartUI's own script reads those formulas and draws it, so no script from the model runs.
 
+The same attributes work on any drawing: tapping a shape sets a variable, and `data-bind` moves, resizes or tints a shape from a formula. For drawings no template fits, the guide describes free SVG: curved arrows, tinted node shapes, dashed groups and tone-colored labels.
+
 <img src="./docs/screenshots/explorer.png" alt="A graph of 1/x² with a slider for the upper limit, an integral and the accumulated area" width="520">
 <img src="./docs/screenshots/explorer-phone.png" alt="A limit explorer at phone width with a slider for the exponent k" width="260">
 

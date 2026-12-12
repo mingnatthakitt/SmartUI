@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 
 import {
   buildFigureDocument,
+  FIGURE_GUIDE,
   readContentHeight,
   readFigureReply,
   readLinkRequest,
@@ -111,6 +112,10 @@ describe("explorer formulas", () => {
       ["if(x==3, ln(e), 0)", 1],
       ["max(x, 4) \u2212 min(x, 4)", 1],
       ["(x>2) * (x<=3)", 1],
+      ["mod(-1, x)", 2],
+      ["clamp(x*5, 0, 10)", 10],
+      ["hypot(x, 4)", 5],
+      ["atan2(0, -1) / pi", 1],
     ] as const) {
       assert.equal(parse(source)({ x: 3 }), expected, source);
     }
@@ -130,5 +135,11 @@ it("keeps a fragment from adding a refresh tag", () => {
     '<meta\nhttp-equiv="refresh" content="0;url=https://example.com/"',
   ]) {
     assert.doesNotMatch(buildFigureDocument(tag).split("<body>")[1] ?? "", /<meta/i);
+  }
+});
+
+it("keeps the figure templates and adds free drawing for what no template fits", () => {
+  for (const part of ["## Diagrams with connectors", "## Charts", "## Dashboards", "## Trips, plans and schedules", "## Free drawing", "Use the template for the requested figure type."]) {
+    assert.ok(FIGURE_GUIDE.includes(part), part);
   }
 });
