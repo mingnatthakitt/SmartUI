@@ -8,6 +8,10 @@ SmartUI works with any model provider that can return Markdown and has no runtim
 
 This screenshot shows SmartUI in its original host app. Your app supplies its own sidebar, composer, and controls.
 
+<img src="./docs/screenshots/kmeans-knn.webp" alt="Two apps explaining k-means vs. KNN side by side: on the left a popular AI chat app draws one clustering picture, on the right SmartUI draws the steps of both algorithms" />
+
+<sub>A popular AI chat app (left) and np-code with SmartUI (right), on k-means clustering vs. KNN classification.</sub>
+
 ## Install the agent skill
 
 Run this from the app you want to integrate with SmartUI:
